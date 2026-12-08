@@ -1,0 +1,8 @@
+{
+  "publisher": "cscd01",
+  "name": "sqlite-importer",
+  "displayName": "SQLite File Importer",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "permissions": []
+}

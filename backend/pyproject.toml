@@ -1,0 +1,9 @@
+[project]
+name = "cscd01-sqlite-importer"
+version = "0.1.0"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+
+[tool.apache_superset_extensions.build]
+include = ["src/cscd01/sqlite_importer/**/*.py"]
+exclude = []
