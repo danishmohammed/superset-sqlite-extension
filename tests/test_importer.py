@@ -22,11 +22,11 @@ from io import BytesIO
 from pathlib import Path
 
 import pytest
-from superset_core.extensions.file_importers import FileImportError
+from superset_core.file_importers import FileImportError
 
-from cscd01.sqlite_importer.entrypoint import file_importers
+from cscd01.sqlite_importer.importer import SQLiteFileImporter
 
-importer = file_importers[0]
+importer = SQLiteFileImporter()
 
 
 @pytest.fixture

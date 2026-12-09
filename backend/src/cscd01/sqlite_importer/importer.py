@@ -26,7 +26,7 @@ from typing import BinaryIO
 
 from pandas import DataFrame, read_sql_query
 from pandas.errors import DatabaseError
-from superset_core.extensions.file_importers import (
+from superset_core.file_importers import (
     ExtensionFileImporter,
     FileImportError,
     FileImportSource,
@@ -74,19 +74,17 @@ def _table_names(connection: sqlite3.Connection) -> list[str]:
 class SQLiteFileImporter(ExtensionFileImporter):
     """Expose SQLite tables through Superset's file importer contract."""
 
-    id = "cscd01.sqlite-importer"
-    name = "SQLite"
-    extensions = frozenset({"db", "sqlite", "sqlite3"})
-
     def list_sources(self, file: BinaryIO) -> list[FileImportSource]:
         """Use each table's exact name as its source ID and label."""
         with _open_database(file) as connection:
             return [{"id": name, "name": name} for name in _table_names(connection)]
 
-    def read_source(self, file: BinaryIO, source_id: str) -> DataFrame:
+    def read_source(self, file: BinaryIO, source_id: str | int) -> DataFrame:
         """Read all rows from the selected user table."""
         with _open_database(file) as connection:
-            if source_id not in _table_names(connection):
+            if not isinstance(source_id, str) or source_id not in _table_names(
+                connection
+            ):
                 raise FileImportError("The selected SQLite table does not exist.")
 
             # Parameters bind values. SQLite identifiers use double quotes,

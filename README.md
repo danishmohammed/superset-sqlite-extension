@@ -5,10 +5,10 @@ select one table, and import its rows into an existing Superset destination.
 The importer lists ordinary user tables. Views, virtual tables, and SQLite
 internal tables are excluded.
 
-This backend-only extension requires Superset with the
-`ExtensionFileImporter` interface (the `feature/extensible-file-import`
-branch at `4a75967913` or later), Python 3.11+, and SQLite 3.37+ in Superset's
-Python runtime. It uses pandas from Superset's environment.
+This backend-only extension requires the `@file_importer` SDK decorator on
+Superset's `feature/extensible-file-import` branch (`a3f27fe43a` or later),
+Python 3.11+, and SQLite 3.37+ in Superset's Python runtime. It uses pandas
+from Superset's environment.
 
 ## Build and load
 
@@ -53,8 +53,8 @@ sqlite3 demo.sqlite < examples/demo.sql
 Pick **Upload SQLite** from the Databases page or **+ → Data**. Choose a
 file, select one **Source** table, then choose an upload-enabled destination
 and enter a destination table name. Superset uses format ID
-`cscd01.sqlite-importer` and sends the original SQLite table name as the
-source ID.
+`extensions.cscd01.sqlite-importer.sqlite` and sends the original SQLite table name
+as the source ID.
 
 Export a standalone snapshot when the source database is active or uses
 write-ahead logging. For example, run

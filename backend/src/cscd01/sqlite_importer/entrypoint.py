@@ -16,6 +16,10 @@
 # under the License.
 """Register the SQLite file importer with Apache Superset."""
 
+from superset_core.file_importers.decorators import file_importer
+
 from .importer import SQLiteFileImporter
 
-file_importers = (SQLiteFileImporter(),)
+file_importer(id="sqlite", name="SQLite", extensions={"db", "sqlite", "sqlite3"})(
+    SQLiteFileImporter
+)
